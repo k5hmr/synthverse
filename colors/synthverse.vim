@@ -9,46 +9,26 @@ if exists('g:colors_name')
 endif
 let g:colors_name="synthverse"
 
-let Italic = ""
-if exists('g:synthverse_italic')
-  let Italic = "italic"
-endif
-
-if exists('g:synthverse_transparent')
-  let bg = "NONE"
-  let bg2 = "NONE"
-  let bg3 = "NONE"
-  let bg4 = "NONE"
-else
-  if exists('g:synthverse_darker')
-    let bg =  "#1e1e2e"
-    let bg2 = "#4e2d4d"
-    let bg3 = "#1e1e2e"
-    let bg4 = "#3e1d3d"
-  else
-    let bg =  "#1e1e2e"
-    let bg2 = "#4e2d4d"
-    let bg3 = "#1e1e2e"
-    let bg4 = "#3e1d3d"
-  end
-end
 let g:synthverse_italic = get(g:, 'synthverse_italic', 0)
-
-let Bold = ""
-if exists('g:synthverse_bold')
-  let Bold = "bold"
-endif
+let g:synthverse_bold = get(g:, 'synthverse_bold', 0)
 
 if &background != 'dark'
   set background=dark
 endif
 
-let g:synthverse_bold = get(g:, 'synthverse_bold', 0)
 if has('nvim-0.8') == 1
   lua package.loaded['synthverse'] = nil
-  " packadd synthverse
   lua require('synthverse').colorscheme()
 else
+  " Vim and old Neovim: backgrounds for the highlights below
+  if get(g:, 'synthverse_transparent', 0)
+    let [s:bg, s:bg2, s:bg3, s:bg4] = repeat(['guibg=NONE ctermbg=NONE'], 4)
+  else
+    let s:bg = get(g:, 'synthverse_darker', 0) ? 'guibg=#11111b ctermbg=233' : 'guibg=#1e1e2e ctermbg=234'
+    let s:bg2 = 'guibg=#4e2d4d ctermbg=236'
+    let s:bg3 = s:bg
+    let s:bg4 = 'guibg=#3e1d3d ctermbg=235'
+  endif
   hi link SignifySignAdd GitGutterAdd
   hi link SignifySignDelete GitGutterDelete
   hi link SignifySignDeleteFirstLine SignifySignDelete
@@ -71,10 +51,10 @@ else
   hi GitSignsAddInline guifg=NONE ctermfg=NONE guibg=NONE ctermbg=NONE gui=Bold,underline cterm=Bold,undercurl guisp=#9b69e4
   hi GitSignsDeleteInline guifg=NONE ctermfg=NONE guibg=NONE ctermbg=NONE gui=Bold,undercurl cterm=Bold,strikethrough guisp=#9a62d6
   hi GitSignsChangeInline guifg=NONE ctermfg=NONE guibg=NONE ctermbg=NONE gui=Bold,undercurl cterm=Bold,underline guisp=#d8a9ff
-  hi GitGutterAdd guifg=#9b69e4 ctermfg=141 guibg=bg3 ctermbg=234 gui=NONE cterm=NONE
-  hi GitGutterChange guifg=#9a62d6 ctermfg=98 guibg=bg3 ctermbg=234 gui=NONE cterm=NONE
-  hi GitGutterDelete guifg=#d17ae1 ctermfg=168 guibg=bg3 ctermbg=234 gui=NONE cterm=NONE
-  hi GitGutterChangeDelete guifg=#7f4d90 ctermfg=96 guibg=bg3 ctermbg=234 gui=NONE cterm=NONE
+  exe 'hi GitGutterAdd guifg=#9b69e4 ctermfg=141 ' . s:bg3 . ' gui=NONE cterm=NONE'
+  exe 'hi GitGutterChange guifg=#9a62d6 ctermfg=98 ' . s:bg3 . ' gui=NONE cterm=NONE'
+  exe 'hi GitGutterDelete guifg=#d17ae1 ctermfg=168 ' . s:bg3 . ' gui=NONE cterm=NONE'
+  exe 'hi GitGutterChangeDelete guifg=#7f4d90 ctermfg=96 ' . s:bg3 . ' gui=NONE cterm=NONE'
   hi link jsParensIfElse cssProp
   hi link jsObjectKey cssProp
   hi link jsRepeat cssClassName
@@ -95,9 +75,9 @@ else
   hi jsExportDefault guifg=#9b69e4 ctermfg=141 gui=NONE cterm=NONE
   hi link jsExportDefaultGroup SpellCap
   hi link jsFrom jsReturn
-  hi ALEErrorSign guifg=#d17ae1 ctermfg=168 guibg=bg3 ctermbg=234 gui=NONE cterm=NONE
-  hi ALEWarningSign guifg=#d8a9ff ctermfg=183 guibg=bg3 ctermbg=234 gui=NONE cterm=NONE
-  hi ALEInfoSign guifg=#9b69e4 ctermfg=141 guibg=bg3 ctermbg=234 gui=NONE cterm=NONE
+  exe 'hi ALEErrorSign guifg=#d17ae1 ctermfg=168 ' . s:bg3 . ' gui=NONE cterm=NONE'
+  exe 'hi ALEWarningSign guifg=#d8a9ff ctermfg=183 ' . s:bg3 . ' gui=NONE cterm=NONE'
+  exe 'hi ALEInfoSign guifg=#9b69e4 ctermfg=141 ' . s:bg3 . ' gui=NONE cterm=NONE'
   hi link plug2 cssClassName
   hi plugH2 guifg=#9a62d6 ctermfg=98 guibg=NONE ctermbg=NONE gui=Bold cterm=Bold
   hi link plugBracket cssProp
@@ -110,11 +90,11 @@ else
   hi link plugEdge cssClassName
   hi plugSha guifg=#d3b9f2 ctermfg=183 guibg=NONE ctermbg=NONE gui=NONE cterm=NONE
   hi plugNotLoaded guifg=#d2a1f1 ctermfg=177 guibg=NONE ctermbg=NONE gui=NONE cterm=NONE
-  hi TelescopeNormal guifg=#d8a9ff ctermfg=183 guibg=bg ctermbg=234 gui=NONE cterm=NONE
-  hi TelescopePromptBorder guifg=#9a62d6 ctermfg=98 guibg=bg ctermbg=234 gui=NONE cterm=NONE
-  hi TelescopeResultsBorder guifg=#d2a1f1 ctermfg=177 guibg=bg ctermbg=234 gui=NONE cterm=NONE
-  hi TelescopePreviewBorder guifg=#9b69e4 ctermfg=141 guibg=bg ctermbg=234 gui=NONE cterm=NONE
-  hi TelescopeSelectionCaret guifg=#d2a1f1 ctermfg=177 guibg=bg ctermbg=234 gui=NONE cterm=NONE
+  exe 'hi TelescopeNormal guifg=#d8a9ff ctermfg=183 ' . s:bg . ' gui=NONE cterm=NONE'
+  exe 'hi TelescopePromptBorder guifg=#9a62d6 ctermfg=98 ' . s:bg . ' gui=NONE cterm=NONE'
+  exe 'hi TelescopeResultsBorder guifg=#d2a1f1 ctermfg=177 ' . s:bg . ' gui=NONE cterm=NONE'
+  exe 'hi TelescopePreviewBorder guifg=#9b69e4 ctermfg=141 ' . s:bg . ' gui=NONE cterm=NONE'
+  exe 'hi TelescopeSelectionCaret guifg=#d2a1f1 ctermfg=177 ' . s:bg . ' gui=NONE cterm=NONE'
   hi TelescopeSelection guifg=#d3b9f2 ctermfg=183 guibg=#5e3c5d ctermbg=239 gui=NONE cterm=NONE
   hi TelescopeMatching guifg=#d2a1f1 ctermfg=177 gui=NONE cterm=NONE
   hi sqlStatement guifg=#9a62d6 ctermfg=98 guibg=NONE ctermbg=NONE gui=NONE cterm=NONE
@@ -167,9 +147,9 @@ else
   hi markdownCode guifg=#d3b9f2 ctermfg=183 guibg=NONE ctermbg=NONE gui=NONE cterm=NONE
   hi link markdownEscape SpellCap
   hi link markdownError cssImportant
-  hi ClapPreview guibg=bg2 ctermbg=236 gui=NONE cterm=NONE
+  exe 'hi ClapPreview ' . s:bg2 . ' gui=NONE cterm=NONE'
   hi ClapMatches guifg=#d2a1f1 ctermfg=177 guibg=#5e3c5d ctermbg=239 gui=Bold,undercurl,reverse cterm=Bold,undercurl,reverse guisp=#9a62d6
-  hi ClapDisplay guifg=#d2a1f1 ctermfg=177 guibg=bg ctermbg=234 gui=Bold,undercurl cterm=Bold,undercurl guisp=#d2a1f1
+  exe 'hi ClapDisplay guifg=#d2a1f1 ctermfg=177 ' . s:bg . ' gui=Bold,undercurl cterm=Bold,undercurl guisp=#d2a1f1'
   hi TSAnnotation guifg=#d8a9ff ctermfg=183 gui=NONE cterm=NONE
   hi TSAttribute guifg=#9b69e4 ctermfg=141 gui=NONE cterm=NONE
   hi TSCharacter guifg=#d8a9ff ctermfg=183 gui=NONE cterm=NONE
@@ -220,7 +200,7 @@ else
   hi link TSTitle SpecialKey
   hi TSLiteral guifg=#d3b9f2 ctermfg=183 gui=NONE cterm=NONE
   hi TSURI guifg=#9b69e4 ctermfg=141 gui=Italic cterm=Italic
-  hi TSCurrentScope guibg=bg ctermbg=234 gui=Bold cterm=Bold
+  exe 'hi TSCurrentScope ' . s:bg . ' gui=Bold cterm=Bold'
   hi TSIdentifier guifg=#d3b9f2 ctermfg=183 gui=Bold cterm=Bold
   hi link TSNameSpace Function
   hi link pythonStatement Repeat
@@ -299,10 +279,10 @@ else
   hi link jsonQuote cssAttr
   hi link jsonNoise cssImportant
   hi DiagnosticError guifg=#d17ae1 ctermfg=168 guibg=NONE ctermbg=NONE gui=NONE cterm=NONE
-  hi DiagnosticSignError guifg=#d17ae1 ctermfg=168 guibg=bg3 ctermbg=234 gui=NONE cterm=NONE
+  exe 'hi DiagnosticSignError guifg=#d17ae1 ctermfg=168 ' . s:bg3 . ' gui=NONE cterm=NONE'
   hi link DiagnosticErrorFloating DiagnosticError
   hi DiagnosticWarning guifg=#d8a9ff ctermfg=183 guibg=NONE ctermbg=NONE gui=NONE cterm=NONE
-  hi DiagnosticSignWarn guifg=#9b69e4 ctermfg=141 guibg=bg3 ctermbg=234 gui=NONE cterm=NONE
+  exe 'hi DiagnosticSignWarn guifg=#9b69e4 ctermfg=141 ' . s:bg3 . ' gui=NONE cterm=NONE'
   hi DiagnosticWarningFloating guifg=#9a62d6 ctermfg=98 guibg=NONE ctermbg=NONE gui=NONE cterm=NONE
   hi DiagnosticVirtualTextError guifg=#d17ae1 ctermfg=168 guibg=NONE ctermbg=NONE gui=NONE cterm=NONE
   hi DiagnosticVirtualTextWarning guifg=#9a62d6 ctermfg=98 guibg=NONE ctermbg=NONE gui=NONE cterm=NONE
@@ -313,10 +293,10 @@ else
   hi link DiagnosticFloatingWarning DiagnosticWarning
   hi link DiagnosticFloatingInfo DiagnosticInfo
   hi link DiagnosticFloatingHint DiagnosticHint
-  hi DiagnosticSignInfo guifg=#9a62d6 ctermfg=98 guibg=bg3 ctermbg=234 gui=NONE cterm=NONE
+  exe 'hi DiagnosticSignInfo guifg=#9a62d6 ctermfg=98 ' . s:bg3 . ' gui=NONE cterm=NONE'
   hi DiagnosticInfo guifg=#9a62d6 ctermfg=98 guibg=NONE ctermbg=NONE gui=NONE cterm=NONE
   hi DiagnosticHint guifg=#9b69e4 ctermfg=141 guibg=NONE ctermbg=NONE gui=NONE cterm=NONE
-  hi DiagnosticSignHint guifg=#d8a9ff ctermfg=183 guibg=bg3 ctermbg=234 gui=NONE cterm=NONE
+  exe 'hi DiagnosticSignHint guifg=#d8a9ff ctermfg=183 ' . s:bg3 . ' gui=NONE cterm=NONE'
   hi DiagnosticHintFloating guifg=#d8a9ff ctermfg=183 guibg=NONE ctermbg=NONE gui=NONE cterm=NONE
   hi LspReferenceText guibg=#5e3c5d ctermbg=239 gui=Bold,undercurl cterm=Bold,undercurl guisp=#d8a9ff
   hi LspReferenceRead guifg=#9b69e4 ctermfg=141 gui=Bold,undercurl cterm=Bold,undercurl guisp=#d8a9ff
@@ -391,40 +371,40 @@ else
   hi link FugitiveblameUncommitted cssImportant
   hi link FugitiveblameTime cssClassName
   hi link FugitiveblameNotCommittedYet jsonNumber
-  hi Normal guifg=#d8a9ff ctermfg=183 guibg=bg ctermbg=234 gui=NONE cterm=NONE
-  hi NormalFloat guifg=#d3b9f2 ctermfg=183 guibg=bg2 ctermbg=236 gui=NONE cterm=NONE
-  hi NormalNC guifg=#d8a9ff ctermfg=183 guibg=bg2 ctermbg=236 gui=NONE cterm=NONE
-  hi FloatBorder guifg=#9a62d6 ctermfg=98 guibg=bg2 ctermbg=236 gui=NONE cterm=NONE
-  hi LineNr guifg=#9a62d6 ctermfg=98 guibg=bg ctermbg=234 gui=NONE cterm=NONE
+  exe 'hi Normal guifg=#d8a9ff ctermfg=183 ' . s:bg . ' gui=NONE cterm=NONE'
+  exe 'hi NormalFloat guifg=#d3b9f2 ctermfg=183 ' . s:bg2 . ' gui=NONE cterm=NONE'
+  exe 'hi NormalNC guifg=#d8a9ff ctermfg=183 ' . s:bg . ' gui=NONE cterm=NONE'
+  exe 'hi FloatBorder guifg=#9a62d6 ctermfg=98 ' . s:bg2 . ' gui=NONE cterm=NONE'
+  exe 'hi LineNr guifg=#9a62d6 ctermfg=98 ' . s:bg . ' gui=NONE cterm=NONE'
   hi CursorLine guifg=NONE ctermfg=NONE guibg=#5e3c5d ctermbg=239 gui=Bold cterm=Bold
   hi CursorLineSign guifg=NONE ctermfg=NONE guibg=#5e3c5d ctermbg=239 gui=Bold cterm=Bold
-  hi CursorLineNr guifg=#d8a9ff ctermfg=183 guibg=bg3 ctermbg=234 gui=Bold cterm=Bold
+  exe 'hi CursorLineNr guifg=#d8a9ff ctermfg=183 ' . s:bg3 . ' gui=Bold cterm=Bold'
   hi ColorColumn guifg=NONE ctermfg=NONE guibg=#5e3c5d ctermbg=239 gui=NONE cterm=NONE
   hi Cursor guibg=#d8a9ff ctermbg=183 gui=NONE cterm=NONE
   hi CursorIM guifg=#d8a9ff ctermfg=183 guibg=#d2a1f1 ctermbg=177 gui=NONE cterm=NONE
   hi CursorColumn guibg=#5e3c5d ctermbg=239 gui=NONE cterm=NONE
   hi Directory guifg=#d8a9ff ctermfg=183 gui=NONE cterm=NONE
   hi DiffAdd guifg=NONE ctermfg=NONE guibg=#4e2d4d ctermbg=236 gui=Bold cterm=Bold
-  hi DiffChange guifg=NONE ctermfg=NONE guibg=bg2 ctermbg=236 gui=Bold cterm=Bold
+  exe 'hi DiffChange guifg=NONE ctermfg=NONE ' . s:bg2 . ' gui=Bold cterm=Bold'
   hi DiffDelete guifg=NONE ctermfg=NONE guibg=#5e3c5d ctermbg=239
   hi DiffText guifg=NONE ctermfg=NONE guibg=#4e2d4d ctermbg=236 gui=Bold,Italic,underline cterm=Bold,Italic,underline
   hi ErrorMsg guifg=#d17ae1 ctermfg=168 guibg=NONE ctermbg=NONE gui=Bold cterm=Bold
   hi VertSplit guifg=#d2a1f1 ctermfg=177 gui=NONE cterm=NONE
-  hi Folded guifg=#d2a1f1 ctermfg=177 guibg=bg4 ctermbg=233 gui=NONE cterm=NONE
-  hi FoldColumn guifg=#7f4d90 ctermfg=96 guibg=bg4 ctermbg=233 gui=NONE cterm=NONE
-  hi SignColumn guifg=NONE ctermfg=NONE guibg=bg4 ctermbg=233 gui=NONE cterm=NONE
+  exe 'hi Folded guifg=#d2a1f1 ctermfg=177 ' . s:bg4 . ' gui=NONE cterm=NONE'
+  exe 'hi FoldColumn guifg=#7f4d90 ctermfg=96 ' . s:bg . ' gui=NONE cterm=NONE'
+  exe 'hi SignColumn guifg=NONE ctermfg=NONE ' . s:bg . ' gui=NONE cterm=NONE'
   hi IncSearch guifg=NONE ctermfg=NONE guibg=#5e3c5d ctermbg=239 gui=Bold,undercurl,Italic cterm=Bold,undercurl,Italic guisp=#9b69e4
   hi MatchParen guifg=#d2a1f1 ctermfg=177 guibg=NONE ctermbg=NONE gui=Bold,undercurl cterm=Bold,undercurl guisp=#9b69e4
   hi ModeMsg guifg=#9b69e4 ctermfg=141 guibg=NONE ctermbg=NONE gui=NONE cterm=NONE
   hi MoreMsg guifg=#d2a1f1 ctermfg=177 guibg=NONE ctermbg=NONE gui=NONE cterm=NONE
   hi NonText guifg=#9a9ab5 ctermfg=246 gui=NONE cterm=NONE
-  hi PMenu guifg=#d8a9ff ctermfg=183 guibg=bg3 ctermbg=234 gui=NONE cterm=NONE
+  exe 'hi PMenu guifg=#d8a9ff ctermfg=183 ' . s:bg3 . ' gui=NONE cterm=NONE'
   hi PMenuSel guifg=#d8a9ff ctermfg=183 guibg=#5e3c5d ctermbg=239 gui=Bold,Italic cterm=Bold,Italic
   hi PMenuKind guifg=#d8a9ff ctermfg=183 guibg=#5e3c5d ctermbg=239 gui=Bold,Italic cterm=Bold,Italic
   hi PMenuExtra guifg=#9a62d6 ctermfg=98 guibg=#5e3c5d ctermbg=239 gui=Bold,Italic cterm=Bold,Italic
   hi PmenuSbar guifg=NONE ctermfg=NONE guibg=#9a9ab5 ctermbg=246 gui=NONE cterm=NONE
   hi PmenuThumb guifg=NONE ctermfg=NONE guibg=#d2a1f1 ctermbg=177 gui=NONE cterm=NONE
-  hi MsgArea guifg=#d8a9ff ctermfg=183 guibg=bg ctermbg=234 gui=NONE cterm=NONE
+  exe 'hi MsgArea guifg=#d8a9ff ctermfg=183 ' . s:bg . ' gui=NONE cterm=NONE'
   hi Question guifg=#d2a1f1 ctermfg=177 guibg=NONE ctermbg=NONE gui=NONE cterm=NONE
   hi Search guifg=NONE ctermfg=NONE guibg=#5e3c5d ctermbg=239 gui=Bold,underline,Italic cterm=Bold,underline,Italic guisp=#d2a1f1
   hi SpecialKey guifg=#9b69e4 ctermfg=141 gui=NONE cterm=NONE
@@ -433,15 +413,15 @@ else
   hi SpellRare guifg=#9b69e4 ctermfg=141 guibg=NONE ctermbg=NONE gui=undercurl cterm=undercurl guisp=#9b69e4
   hi StatusLine guifg=#d8a9ff ctermfg=183 guibg=#5e3c5d ctermbg=239 gui=NONE cterm=NONE
   hi StatusLineNC guifg=#d2a1f1 ctermfg=177 guibg=#5e3c5d ctermbg=239 gui=NONE cterm=NONE
-  hi TabLine guifg=#9a62d6 ctermfg=98 guibg=bg ctermbg=234 gui=NONE cterm=NONE
+  exe 'hi TabLine guifg=#9a62d6 ctermfg=98 ' . s:bg . ' gui=NONE cterm=NONE'
   hi TabLineFill guifg=#7f4d90 ctermfg=96 guibg=NONE ctermbg=NONE gui=NONE cterm=NONE
   hi TabLineSel guifg=#9a62d6 ctermfg=98 guibg=NONE ctermbg=NONE gui=underline cterm=underline
   hi Title guifg=#d8a9ff ctermfg=183 gui=Bold cterm=Bold
   hi Visual guibg=#5e3c5d ctermbg=239 gui=NONE cterm=NONE
   hi VisualNOS guifg=#9a9ab5 ctermfg=246 guibg=NONE ctermbg=NONE gui=NONE cterm=NONE
   hi WarningMsg guifg=#d2a1f1 ctermfg=177 gui=undercurl cterm=undercurl guisp=#d17ae1
-  hi WildMenu guifg=#d2a1f1 ctermfg=177 guibg=bg ctermbg=234 gui=NONE cterm=NONE
-  hi EndOfBuffer guifg=#9a9ab5 ctermfg=246 guibg=bg3 ctermbg=234 gui=NONE cterm=NONE
+  exe 'hi WildMenu guifg=#d2a1f1 ctermfg=177 ' . s:bg . ' gui=NONE cterm=NONE'
+  exe 'hi EndOfBuffer guifg=#9a9ab5 ctermfg=246 ' . s:bg3 . ' gui=NONE cterm=NONE'
   hi Comment guifg=#9a9ab5 ctermfg=246 gui=Italic cterm=Italic
   hi Constant guifg=#d3b9f2 ctermfg=183 gui=NONE cterm=NONE
   hi String guifg=#d8a9ff ctermfg=183 gui=NONE cterm=NONE
@@ -509,9 +489,9 @@ else
   hi link typescriptUnaryOp cssImportant
   hi link typescriptBranch Statement
   hi link pugJavascriptOutputChar jsonNumber
-  hi fzf1 guifg=#9b69e4 ctermfg=141 guibg=bg2 ctermbg=236 gui=NONE cterm=NONE
-  hi fzf2 guifg=#d8a9ff ctermfg=183 guibg=bg2 ctermbg=236 gui=NONE cterm=NONE
-  hi fzf3 guifg=#d17ae1 ctermfg=168 guibg=bg2 ctermbg=236 gui=NONE cterm=NONE
+  exe 'hi fzf1 guifg=#9b69e4 ctermfg=141 ' . s:bg2 . ' gui=NONE cterm=NONE'
+  exe 'hi fzf2 guifg=#d8a9ff ctermfg=183 ' . s:bg2 . ' gui=NONE cterm=NONE'
+  exe 'hi fzf3 guifg=#d17ae1 ctermfg=168 ' . s:bg2 . ' gui=NONE cterm=NONE'
   hi link NERDTreeHelp cssAttr
   hi link NERDTreeHelpKey cssClassName
   hi link NERDTreeHelpCommand jsonNumber
@@ -570,42 +550,40 @@ else
 endif
 if has('terminal')
   let g:terminal_ansi_colors = [
-  \ "#1e1e2e",
-  \ "#d17ae1",
-  \ "#9b69e4",
-  \ "#9b69e4",
-  \ "#d8a9ff",
-  \ "#d8a9ff",
-  \ "#d8a9ff",
   \ "#4e2d4d",
-  \ "#1e1e2e",
-  \ "#d2a1f1",
+  \ "#ff75b5",
+  \ "#a0a4f8",
+  \ "#d17ae1",
+  \ "#a57bf0",
+  \ "#c394f5",
+  \ "#b3a0d5",
   \ "#d3b9f2",
-  \ "#d3b9f2",
-  \ "#d2a1f1",
-  \ "#d3b9f2",
-  \ "#9a62d6",
+  \ "#6f5f7f",
+  \ "#ff75b5",
+  \ "#a0a4f8",
+  \ "#d17ae1",
+  \ "#a57bf0",
+  \ "#d8a9ff",
+  \ "#b3a0d5",
   \ "#d8a9ff"
   \ ]
 endif
 
 if has('nvim')
-  let g:terminal_color_foreground = "#d8a9ff"
-  let g:terminal_color_background = "#1e1e2e"
-  let g:terminal_color_0 = "#1e1e2e"
-  let g:terminal_color_1 = "#d17ae1"
-  let g:terminal_color_2 = "#9b69e4"
-  let g:terminal_color_3 = "#9b69e4"
-  let g:terminal_color_4 = "#d8a9ff"
-  let g:terminal_color_5 = "#d8a9ff"
-  let g:terminal_color_6 = "#d8a9ff"
-  let g:terminal_color_7 = "#4e2d4d"
-  let g:terminal_color_8 = "#1e1e2e"
-  let g:terminal_color_9 = "#d2a1f1"
-  let g:terminal_color_10 = "#d3b9f2"
-  let g:terminal_color_11 = "#d3b9f2"
-  let g:terminal_color_12 = "#d2a1f1"
-  let g:terminal_color_13 = "#d3b9f2"
-  let g:terminal_color_14 = "#9a62d6"
+  let g:terminal_color_0 = "#4e2d4d"
+  let g:terminal_color_1 = "#ff75b5"
+  let g:terminal_color_2 = "#a0a4f8"
+  let g:terminal_color_3 = "#d17ae1"
+  let g:terminal_color_4 = "#a57bf0"
+  let g:terminal_color_5 = "#c394f5"
+  let g:terminal_color_6 = "#b3a0d5"
+  let g:terminal_color_7 = "#d3b9f2"
+  let g:terminal_color_8 = "#6f5f7f"
+  let g:terminal_color_9 = "#ff75b5"
+  let g:terminal_color_10 = "#a0a4f8"
+  let g:terminal_color_11 = "#d17ae1"
+  let g:terminal_color_12 = "#a57bf0"
+  let g:terminal_color_13 = "#d8a9ff"
+  let g:terminal_color_14 = "#b3a0d5"
   let g:terminal_color_15 = "#d8a9ff"
 endif
